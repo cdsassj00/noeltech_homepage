@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>노을테크 | 회계와 세무를 자동화하는 AI 어시스턴트</title>
+    <meta
+      name="description"
+      content="노을테크의 노을AI는 중소기업의 회계 처리부터 세무 신고까지 반복 업무를 자동화하는 B2B SaaS입니다."
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+    <style>
+      :root {
+        --blue-900: #194aa6;
+        --blue-700: #1b64da;
+        --blue-600: #2272eb;
+        --blue-500: #3182f6;
+        --brand-blue: #0064ff;
+        --blue-50: #e8f3ff;
+        --green-500: #03b26c;
+        --yellow-500: #ffc342;
+        --red-500: #f04452;
+        --grey-900: #191f28;
+        --grey-800: #333d4b;
+        --grey-700: #4e5968;
+        --grey-600: #6b7684;
+        --grey-500: #8b95a1;
+        --grey-300: #d1d6db;
+        --grey-200: #e5e8eb;
+        --grey-100: #f2f4f6;
+        --grey-50: #f9fafb;
+        --white: #ffffff;
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 22px;
+        --shadow-soft: 0 18px 50px rgba(25, 31, 40, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--grey-900);
+        background: var(--white);
+        letter-spacing: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(229, 232, 235, 0.8);
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        width: min(1180px, calc(100% - 40px));
+        height: 70px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 20px;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: linear-gradient(145deg, var(--brand-blue), var(--blue-500));
+        display: grid;
+        place-items: center;
+        color: white;
+        box-shadow: 0 10px 24px rgba(0, 100, 255, 0.24);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        color: var(--grey-700);
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover {
+        color: var(--brand-blue);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        min-height: 46px;
+        padding: 0 22px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        color: white;
+        background: var(--brand-blue);
+        box-shadow: 0 14px 30px rgba(0, 100, 255, 0.24);
+      }
+
+      .btn-primary:hover {
+        background: var(--blue-600);
+      }
+
+      .btn-secondary {
+        color: var(--grey-800);
+        background: white;
+        border-color: var(--grey-300);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--blue-500);
+        color: var(--brand-blue);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .hero {
+        width: min(1280px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 66px 0 58px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        align-items: center;
+        gap: 50px;
+      }
+
+      .hero-copy h1 {
+        margin: 0;
+        font-size: clamp(44px, 5.4vw, 76px);
+        line-height: 1.08;
+        letter-spacing: 0;
+        font-weight: 800;
+      }
+
+      .hero-copy .accent {
+        color: var(--brand-blue);
+      }
+
+      .hero-copy p {
+        margin: 26px 0 0;
+        max-width: 560px;
+        color: var(--grey-700);
+        font-size: 19px;
+        line-height: 1.75;
+        font-weight: 500;
+      }
+
+      .hero-buttons {
+        margin-top: 34px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .trust-row {
+        margin-top: 46px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--grey-700);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .trust-icon,
+      .feature-icon,
+      .policy-icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        color: var(--brand-blue);
+        background: var(--blue-50);
+      }
+
+      .dashboard {
+        min-width: 0;
+        border: 1px solid var(--grey-200);
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .dash-shell {
+        display: grid;
+        grid-template-columns: 178px 1fr;
+        min-height: 520px;
+      }
+
+      .dash-sidebar {
+        border-right: 1px solid var(--grey-200);
+        padding: 24px 14px;
+        background: linear-gradient(180deg, #ffffff, #fbfdff);
+      }
+
+      .dash-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px 24px;
+        font-weight: 800;
+      }
+
+      .dash-menu {
+        display: grid;
+        gap: 5px;
+      }
+
+      .dash-menu span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 10px;
+        color: var(--grey-600);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .dash-menu span.active {
+        color: var(--brand-blue);
+        background: var(--blue-50);
+      }
+
+      .dash-content {
+        min-width: 0;
+        padding: 24px;
+      }
+
+      .dash-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .dash-top h2 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .date-select {
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: 8px;
+        border: 1px solid var(--grey-200);
+        color: var(--grey-600);
+        font-size: 13px;
+        font-weight: 700;
+        background: white;
+      }
+
+      .kpi-grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .kpi {
+        padding: 16px;
+        border: 1px solid var(--grey-200);
+        border-radius: var(--radius-md);
+      }
+
+      .kpi small {
+        display: block;
+        color: var(--grey-500);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .kpi strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      .kpi em {
+        display: block;
+        margin-top: 8px;
+        color: var(--green-500);
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .dash-panels {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .panel {
+        border: 1px solid var(--grey-200);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        background: white;
+      }
+
+      .panel-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .chart-wrap {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .donut {
+        width: 118px;
+        height: 118px;
+        border-radius: 50%;
+        background: conic-gradient(var(--brand-blue) 0 42%, #7a7cff 42% 73%, #46d6a6 73% 91%, #d6e4ff 91% 100%);
+        position: relative;
+      }
+
+      .donut::after {
+        content: "전체\\A12,342건";
+        white-space: pre;
+        position: absolute;
+        inset: 22px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: white;
+        color: var(--grey-900);
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .legend {
+        display: grid;
+        gap: 10px;
+        color: var(--grey-700);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .legend i {
+        width: 9px;
+        height: 9px;
+        display: inline-block;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+
+      .status-list {
+        display: grid;
+        gap: 11px;
+      }
+
+      .status-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+        min-height: 38px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid var(--grey-100);
+        color: var(--grey-700);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .status-row:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .badge {
+        padding: 5px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .badge.done {
+        color: #008a55;
+        background: #e6f8f0;
+      }
+
+      .badge.wait {
+        color: #a66b00;
+        background: #fff6d6;
+      }
+
+      .transaction-table {
+        margin-top: 14px;
+        border: 1px solid var(--grey-200);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .table-row {
+        display: grid;
+        grid-template-columns: 86px 1fr 1.1fr 112px 104px;
+        gap: 12px;
+        min-height: 42px;
+        align-items: center;
+        padding: 0 14px;
+        color: var(--grey-700);
+        font-size: 12px;
+        font-weight: 700;
+        border-bottom: 1px solid var(--grey-100);
+      }
+
+      .table-row.head {
+        color: var(--grey-500);
+        background: var(--grey-50);
+      }
+
+      .table-row:last-child {
+        border-bottom: 0;
+      }
+
+      .metric-band {
+        background: linear-gradient(180deg, #f7fbff, var(--white));
+        border-top: 1px solid var(--grey-100);
+        border-bottom: 1px solid var(--grey-100);
+      }
+
+      .metrics {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .metric {
+        min-height: 132px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 24px 28px;
+        border-right: 1px solid var(--grey-200);
+      }
+
+      .metric:first-child {
+        border-left: 1px solid var(--grey-200);
+      }
+
+      .metric-icon {
+        width: 50px;
+        height: 50px;
+        color: var(--brand-blue);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 42px;
+        line-height: 1;
+        font-weight: 800;
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 8px;
+        color: var(--grey-600);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .section {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 96px 0;
+      }
+
+      .section-head {
+        max-width: 700px;
+        margin-bottom: 34px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(32px, 4vw, 50px);
+        line-height: 1.16;
+        font-weight: 800;
+      }
+
+      .section-head p {
+        margin: 18px 0 0;
+        color: var(--grey-600);
+        font-size: 18px;
+        line-height: 1.7;
+        font-weight: 500;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .feature-card,
+      .policy-card,
+      .security-card {
+        border: 1px solid var(--grey-200);
+        border-radius: var(--radius-md);
+        background: white;
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      }
+
+      .feature-card:hover,
+      .policy-card:hover,
+      .security-card:hover {
+        transform: translateY(-4px);
+        border-color: #c9e2ff;
+        box-shadow: 0 18px 44px rgba(25, 31, 40, 0.08);
+      }
+
+      .feature-card {
+        padding: 26px;
+      }
+
+      .feature-card h3,
+      .policy-card h3,
+      .security-card h3 {
+        margin: 18px 0 10px;
+        font-size: 21px;
+        line-height: 1.3;
+      }
+
+      .feature-card p,
+      .policy-card p,
+      .security-card p {
+        margin: 0;
+        color: var(--grey-600);
+        font-size: 15px;
+        line-height: 1.65;
+        font-weight: 500;
+      }
+
+      .feature-list {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        color: var(--grey-700);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .feature-list li::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        display: inline-block;
+        margin-right: 9px;
+        border-radius: 50%;
+        background: var(--brand-blue);
+        vertical-align: 1px;
+      }
+
+      .growth {
+        background: var(--grey-50);
+      }
+
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border: 1px solid var(--grey-200);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: white;
+      }
+
+      .road-item {
+        min-height: 230px;
+        padding: 28px;
+        border-right: 1px solid var(--grey-200);
+      }
+
+      .road-item:last-child {
+        border-right: 0;
+      }
+
+      .year {
+        color: var(--brand-blue);
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .road-item h3 {
+        margin: 22px 0 12px;
+        font-size: 22px;
+      }
+
+      .road-item p {
+        margin: 0;
+        color: var(--grey-600);
+        font-size: 15px;
+        line-height: 1.65;
+        font-weight: 500;
+      }
+
+      .policy-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .policy-card {
+        padding: 26px;
+      }
+
+      .security-layout {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .security-copy {
+        padding-right: 40px;
+      }
+
+      .security-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .security-card {
+        padding: 24px;
+      }
+
+      .security-card h3 {
+        font-size: 19px;
+      }
+
+      .cta {
+        background: var(--brand-blue);
+        color: white;
+      }
+
+      .cta-inner {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        min-height: 260px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .cta h2 {
+        margin: 0;
+        font-size: clamp(32px, 4.2vw, 54px);
+        line-height: 1.15;
+      }
+
+      .cta p {
+        margin: 16px 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 18px;
+        line-height: 1.65;
+        font-weight: 600;
+      }
+
+      .cta .btn {
+        background: white;
+        color: var(--brand-blue);
+        border-color: white;
+        min-width: 210px;
+      }
+
+      .footer {
+        border-top: 1px solid var(--grey-200);
+        background: var(--grey-50);
+      }
+
+      .footer-inner {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 34px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--grey-600);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .mobile-menu {
+        display: none;
+      }
+
+      svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      @media (max-width: 1080px) {
+        .nav-links {
+          display: none;
+        }
+
+        .mobile-menu {
+          display: inline-flex;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 56px;
+        }
+
+        .dashboard {
+          max-width: 760px;
+        }
+
+        .metrics,
+        .feature-grid,
+        .policy-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .roadmap {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .road-item:nth-child(2) {
+          border-right: 0;
+        }
+
+        .road-item:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--grey-200);
+        }
+
+        .security-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .security-copy {
+          padding-right: 0;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav {
+          width: min(100% - 28px, 1180px);
+          height: 64px;
+        }
+
+        .nav-actions .btn-secondary {
+          display: none;
+        }
+
+        .nav-actions .btn-primary {
+          min-height: 40px;
+          padding: 0 14px;
+          font-size: 13px;
+        }
+
+        .hero,
+        .section,
+        .metrics,
+        .cta-inner,
+        .footer-inner {
+          width: min(100% - 28px, 1180px);
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 48px 0 44px;
+          gap: 38px;
+        }
+
+        .hero-copy h1 {
+          font-size: 42px;
+        }
+
+        .hero-copy p {
+          font-size: 17px;
+        }
+
+        .trust-row,
+        .metrics,
+        .feature-grid,
+        .policy-grid,
+        .security-grid,
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+
+        .metric {
+          border-left: 1px solid var(--grey-200);
+          border-bottom: 1px solid var(--grey-200);
+        }
+
+        .metric:last-child {
+          border-bottom: 0;
+        }
+
+        .dash-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .dash-sidebar {
+          display: none;
+        }
+
+        .dash-content {
+          padding: 18px;
+        }
+
+        .dash-top {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .kpi-grid,
+        .dash-panels {
+          grid-template-columns: 1fr;
+        }
+
+        .chart-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .transaction-table {
+          display: none;
+        }
+
+        .section {
+          padding: 72px 0;
+        }
+
+        .road-item,
+        .road-item:nth-child(2),
+        .road-item:nth-child(-n + 2) {
+          border-right: 0;
+          border-bottom: 1px solid var(--grey-200);
+        }
+
+        .road-item:last-child {
+          border-bottom: 0;
+        }
+
+        .cta-inner {
+          min-height: 300px;
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding: 48px 0;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="brand" href="#top" aria-label="NoEulTech 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17V7l5 4v10l-5-4Z" /><path d="M12 11 17 7v10l-5 4V11Z" /></svg>
+          </span>
+          NoEulTech
+        </a>
+        <div class="nav-links">
+          <a href="#product">제품</a>
+          <a href="#features">기능</a>
+          <a href="#growth">성장</a>
+          <a href="#hr">인사정책</a>
+          <a href="#security">보안</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="#product">둘러보기</a>
+          <a class="btn btn-primary" href="#cta">무료 체험</a>
+          <button class="btn btn-secondary mobile-menu" type="button" aria-label="메뉴">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="product">
+        <div class="hero-copy">
+          <h1>회계와 세무를 자동화하는 <span class="accent">AI 어시스턴트</span></h1>
+          <p>
+            노을AI는 중소기업의 회계 처리부터 세무 신고까지 모든 과정을 자동화해 시간은 줄이고, 실수는 낮춥니다.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#cta">무료 체험 시작하기</a>
+            <a class="btn btn-secondary" href="#features">제품 둘러보기</a>
+          </div>
+          <div class="trust-row" aria-label="신뢰 요소">
+            <div class="trust-item">
+              <span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-5" /></svg></span>
+              국세청 API 연동<br />안전한 세무 신고
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v3H4v10h16V12h-1V9a7 7 0 0 0-7-7Z" /><path d="M8 12V9a4 4 0 0 1 8 0v3" /></svg></span>
+              개인정보 마스킹<br />LLM 보안 정책
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M6 19h12a4 4 0 0 0 0-8 6 6 0 0 0-11.7-1.6A5 5 0 0 0 6 19Z" /><path d="M12 13v6" /><path d="m9 16 3-3 3 3" /></svg></span>
+              엔터프라이즈 준비<br />안정적인 운영
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard" aria-label="노을AI 제품 대시보드 목업">
+          <div class="dash-shell">
+            <aside class="dash-sidebar">
+              <div class="dash-brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17V7l5 4v10l-5-4Z" /><path d="M12 11 17 7v10l-5 4V11Z" /></svg>
+                </span>
+                노을AI
+              </div>
+              <div class="dash-menu">
+                <span class="active"><svg viewBox="0 0 24 24"><path d="M3 12 12 3l9 9" /><path d="M5 10v10h14V10" /></svg>대시보드</span>
+                <span><svg viewBox="0 0 24 24"><path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" /></svg>전표 관리</span>
+                <span><svg viewBox="0 0 24 24"><path d="M12 2v20" /><path d="M5 7h14" /><path d="m5 7 4 7" /><path d="m19 7-4 7" /><path d="M7 14h4" /><path d="M13 14h4" /></svg>AI 분류</span>
+                <span><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6" /><path d="M9 14h6" /><path d="M9 18h6" /></svg>세무 신고</span>
+                <span><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2" /><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" /></svg>거래처 관리</span>
+              </div>
+            </aside>
+            <div class="dash-content">
+              <div class="dash-top">
+                <h2>대시보드</h2>
+                <div class="date-select">2025.05.01 - 2025.05.31</div>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi"><small>매출액</small><strong>8,124,000원</strong><em>▲ 12.4%</em></div>
+                <div class="kpi"><small>매입액</small><strong>6,245,200원</strong><em>▲ 8.7%</em></div>
+                <div class="kpi"><small>영업이익</small><strong>1,878,800원</strong><em>▲ 15.3%</em></div>
+                <div class="kpi"><small>자동화 처리율</small><strong>97.6%</strong><em>▲ 6.2%</em></div>
+              </div>
+              <div class="dash-panels">
+                <div class="panel">
+                  <p class="panel-title">AI 분류 현황</p>
+                  <div class="chart-wrap">
+                    <div class="donut" aria-hidden="true"></div>
+                    <div class="legend">
+                      <span><i style="background: var(--brand-blue)"></i>매출 42.4%</span>
+                      <span><i style="background: #7a7cff"></i>매입 35.0%</span>
+                      <span><i style="background: #46d6a6"></i>경비 14.9%</span>
+                      <span><i style="background: #d6e4ff"></i>기타 7.7%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel">
+                  <p class="panel-title">세무 신고 현황</p>
+                  <div class="status-list">
+                    <div class="status-row"><span>부가가치세 확정 신고</span><span class="badge done">자동 신고 완료</span></div>
+                    <div class="status-row"><span>원천세 신고</span><span class="badge done">자동 신고 완료</span></div>
+                    <div class="status-row"><span>법인세 중간예납</span><span class="badge wait">대기 중</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="transaction-table" aria-label="최근 전표">
+                <div class="table-row head"><span>일자</span><span>거래처</span><span>내용</span><span>금액</span><span>상태</span></div>
+                <div class="table-row"><span>2025.05.30</span><span>노을파트너</span><span>마케팅 용역비</span><span>3,300,000원</span><span style="color: var(--green-500)">AI 분류 완료</span></div>
+                <div class="table-row"><span>2025.05.29</span><span>성수오피스</span><span>클라우드 이용료</span><span>980,000원</span><span style="color: var(--green-500)">AI 분류 완료</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-band" aria-label="노을테크 핵심 지표">
+        <div class="metrics">
+          <div class="metric">
+            <svg class="metric-icon" viewBox="0 0 24 24"><path d="M4 19V9h4v10" /><path d="M10 19V5h4v14" /><path d="M16 19V12h4v7" /></svg>
+            <div><strong>82억</strong><span>2025년 매출</span></div>
+          </div>
+          <div class="metric">
+            <svg class="metric-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2" /><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            <div><strong>47명</strong><span>AI·회계·세무 전문가</span></div>
+          </div>
+          <div class="metric">
+            <svg class="metric-icon" viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+            <div><strong>150억</strong><span>2026년 목표 매출</span></div>
+          </div>
+          <div class="metric">
+            <svg class="metric-icon" viewBox="0 0 24 24"><path d="M12 8v8" /><path d="M8 12h8" /><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z" /></svg>
+            <div><strong>70명</strong><span>2026년 목표 인원</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-head">
+          <h2>반복 업무는 자동화하고, 판단은 더 정확하게</h2>
+          <p>노을AI v2.0은 중소기업의 회계·세무 운영 흐름을 전표 인식, 자동 분류, 신고 준비, 관리 리포트까지 하나로 연결합니다.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6" /><path d="m9 15 2 2 4-5" /></svg></span>
+            <h3>자동신고</h3>
+            <p>부가세와 원천세 신고 준비를 자동화해 반복 입력과 검수 시간을 줄입니다.</p>
+            <ul class="feature-list">
+              <li>부가가치세 자동 신고</li>
+              <li>원천세 자동 신고</li>
+              <li>법인세 중간예납 지원</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20" /><path d="M5 7h14" /><path d="m5 7 4 7" /><path d="m19 7-4 7" /></svg></span>
+            <h3>AI 분류</h3>
+            <p>영수증과 전표를 자동으로 읽고 회계 항목에 맞게 분류합니다.</p>
+            <ul class="feature-list">
+              <li>거래 자동 인식</li>
+              <li>계정과목 추천</li>
+              <li>오류 탐지 및 학습</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-3" /></svg></span>
+            <h3>엔터프라이즈</h3>
+            <p>중견기업의 복잡한 승인, 권한, 감사 흐름까지 관리할 수 있게 확장합니다.</p>
+            <ul class="feature-list">
+              <li>역할 기반 권한 관리</li>
+              <li>감사 로그와 추적</li>
+              <li>다중 법인 관리</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10" /><path d="M2 12h20" /><path d="M12 2c3 3 4 6 4 10s-1 7-4 10" /><path d="M12 2c-3 3-4 6-4 10s1 7 4 10" /></svg></span>
+            <h3>해외 PoC</h3>
+            <p>일본과 동남아 시장 조사를 바탕으로 현지 회계 흐름에 맞춘 PoC를 준비합니다.</p>
+            <ul class="feature-list">
+              <li>시장별 세무 프로세스 조사</li>
+              <li>현지 파트너 검증</li>
+              <li>다국어 운영 준비</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="growth" id="growth">
+        <div class="section">
+          <div class="section-head">
+            <h2>2026년, 더 큰 시장으로 확장합니다</h2>
+            <p>노을테크는 노을AI v2.0 출시와 엔터프라이즈 라인 확장을 통해 2026년 매출 150억 원을 목표로 합니다.</p>
+          </div>
+          <div class="roadmap">
+            <article class="road-item">
+              <span class="year">2021</span>
+              <h3>법인 설립</h3>
+              <p>서울 성수동에서 AI 회계 자동화 서비스를 시작했습니다.</p>
+            </article>
+            <article class="road-item">
+              <span class="year">2025</span>
+              <h3>매출 82억</h3>
+              <p>중소기업 고객 기반을 확대하며 47명의 조직으로 성장했습니다.</p>
+            </article>
+            <article class="road-item">
+              <span class="year">2026 H1</span>
+              <h3>노을AI v2.0</h3>
+              <p>부가세·원천세 자동신고 기능을 추가해 제품 완성도를 높입니다.</p>
+            </article>
+            <article class="road-item">
+              <span class="year">2026 H2</span>
+              <h3>엔터프라이즈</h3>
+              <p>중견기업 타깃 신규 라인과 해외 PoC를 동시에 추진합니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="hr">
+        <div class="section-head">
+          <h2>성장을 지속하는 조직 운영 방식</h2>
+          <p>노을테크는 채용, 평가, 보상, 근무 제도를 명확하게 운영해 빠른 확장 속에서도 일관된 기준을 유지합니다.</p>
+        </div>
+        <div class="policy-grid">
+          <article class="policy-card">
+            <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2" /><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" /></svg></span>
+            <h3>채용</h3>
+            <p>정규직 중심으로 운영하며 서류, 실무진, 임원 면접의 3단계로 검증합니다.</p>
+          </article>
+          <article class="policy-card">
+            <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" /><path d="M8 12h8" /><path d="M8 8h8" /><path d="M8 16h5" /></svg></span>
+            <h3>평가</h3>
+            <p>분기 1:1과 연 2회 평가로 업적, 역량, 교육, 기여를 균형 있게 봅니다.</p>
+          </article>
+          <article class="policy-card">
+            <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M12 1v22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6" /></svg></span>
+            <h3>보상</h3>
+            <p>연봉제, 분기 인센티브, 스톡옵션을 통해 회사 성장과 개인 보상을 연결합니다.</p>
+          </article>
+          <article class="policy-card">
+            <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2" /><path d="M21 12a9 9 0 1 1-9-9" /><path d="M16 3h5v5" /><path d="m21 3-7 7" /></svg></span>
+            <h3>근무</h3>
+            <p>코어타임 10~16시의 유연근무와 주 2회 재택근무를 허용합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="security">
+        <div class="security-layout">
+          <div class="section-head security-copy">
+            <h2>AI를 쓰는 만큼 보안 기준은 더 분명하게</h2>
+            <p>노을테크는 직원 개인정보와 평가·급여 정보를 제한된 시스템에서 관리하고, 외부 LLM 사용 시 개인정보 마스킹을 필수로 둡니다.</p>
+          </div>
+          <div class="security-grid">
+            <article class="security-card">
+              <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg></span>
+              <h3>개인정보 제한 관리</h3>
+              <p>직원 개인정보는 사내 HR 시스템에서만 관리합니다.</p>
+            </article>
+            <article class="security-card">
+              <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M6 7v13h12V7" /><path d="M9 7V4h6v3" /><path d="m9 13 2 2 4-4" /></svg></span>
+              <h3>LLM 마스킹</h3>
+              <p>외부 AI 도구 사용 시 개인정보 마스킹을 필수로 적용합니다.</p>
+            </article>
+            <article class="security-card">
+              <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2" /><path d="M5 10h14v11H5z" /></svg></span>
+              <h3>접근 권한 통제</h3>
+              <p>평가 결과와 급여 정보는 본인 외 접근을 제한합니다.</p>
+            </article>
+            <article class="security-card">
+              <span class="policy-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M3 12h18" /><path d="m5 5 14 14" /><path d="m19 5-14 14" /></svg></span>
+              <h3>학습 데이터 제외</h3>
+              <p>사내 챗봇 학습 데이터에서 개인정보 항목을 자동 제외합니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="cta">
+        <div class="cta-inner">
+          <div>
+            <h2>반복되는 회계·세무 업무를 노을AI에 맡겨보세요.</h2>
+            <p>중소기업의 매일 반복되는 전표, 분류, 신고 흐름을 더 단순하고 정확하게 바꿉니다.</p>
+          </div>
+          <a class="btn" href="mailto:hello@noeultech.example">전문가 상담 신청</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <strong>NoEulTech Co., Ltd.</strong>
+        <span>서울 성수동 · AI 솔루션 · B2B SaaS · 본 사이트는 강의 실습용 가상 회사 자료입니다.</span>
+      </div>
+    </footer>
+  </body>
+</html>
